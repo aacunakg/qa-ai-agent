@@ -1,0 +1,45 @@
+DOCUMENTATION: AVAILABLE PAGE OBJECT CLASSES
+
+1. Class: LoginPage
+   - Import: from pages.login_page import LoginPage
+   - Usage:
+     login_p = LoginPage(page)
+     login_p.navigate()
+     login_p.login("standard_user", "secret_sauce")
+
+2. Class: InventoryPage
+   - Usage:
+     inv_p = InventoryPage(page)
+     inv_p.add_backpack()      # Adds Backpack
+     inv_p.add_bike_lighting() # Adds Bike Light
+     inv_p.add_bolt_shirt()    # Adds the Bolt Shirt
+     inv_p.add_fleece_jacket() # Adds the Jacket
+     inv_p.add_onesie()        # Adds the onesie
+     inv_p.add_red_tshirt()    # Critical: Use this for "Test.allTheThings" shirt
+     inv_p.go_to_cart()        # Clicks the cart icon to change page
+     count = inv_p.get_cart_badge_count() # Returns string "1", "2", etc.
+
+3. Class: CartPage
+   - Usage:
+     cart_p = CartPage(page)
+     cart_p.click_checkout()<-- This button is HERE, not in CheckoutPage.
+     # Do NOT try to call go_to_cart() from this class.
+
+4. Class: CheckoutPage
+   - Usage:
+     check_p = CheckoutPage(page)
+     check_p.fill_info("John", "Salas", "90210") # Fills form and clicks Continue
+     check_p.click_finish()    # Clicks Finish on the overview page
+     msg = check_p.get_complete_message() # Returns "Thank you for your order!"
+
+INSTRUCTIONS:
+- To navigate: User starts at Login -> Inventory -> Cart -> Checkout.
+- Use 'inventory_p.go_to_cart()' to move from Inventory to Cart.
+- Use 'cart_p.click_checkout()' to move from Cart to Checkout.
+
+BEST PRACTICES FOR ASSERTIONS:
+- To validate a successful login, DO NOT use page.title().
+- Instead, instantiate 'InventoryPage' and check if the page title element text contains "Products".
+- Example:
+    inv_p = InventoryPage(page)
+    assert "Products" in inv_p.get_title()

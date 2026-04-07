@@ -1,0 +1,13 @@
+# Archivos de entorno (SECRETOS - NO SUBIR)
+.env
+.venv
+venv/
+env/
+
+# Archivos de Python compilados
+__pycache__/
+*.pyc
+
+# Logs y reportes
+*.log
+.pytest_cache/
